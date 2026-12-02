@@ -5,7 +5,11 @@ using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class AudioManager : MonoBehaviour
 {
+    //Utmaning ladda olika banks beroende på level.
     [SerializeField] EventReference eventRef;
+
+    public string level1Bank;
+    public string level2Bank;
 
     public static AudioManager Instance;
     
@@ -29,6 +33,18 @@ public class AudioManager : MonoBehaviour
     void Start()
     {
         eventInstance = RuntimeManager.CreateInstance(eventRef);
+    }
+    
+    //Loada olika banks metod kanske...
+    public void LoadLevel1Bank()
+    {
+        RuntimeManager.LoadBank(level1Bank, loadSamples:true);
+    }
+    //Switchar banken, kan utvecklas.
+    public void LoadLevel2Bank()
+    {
+        RuntimeManager.UnloadBank(level1Bank);
+        RuntimeManager.LoadBank(level2Bank, loadSamples:true);
     }
     
     //Spelar musiken.
