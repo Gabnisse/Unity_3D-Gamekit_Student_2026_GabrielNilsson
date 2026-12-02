@@ -6,11 +6,26 @@ using STOP_MODE = FMOD.Studio.STOP_MODE;
 public class AudioManager : MonoBehaviour
 {
     [SerializeField] EventReference eventRef;
+
+    public static AudioManager Instance;
     
     EventInstance  eventInstance;
     
     private bool isPlaying = false;
 
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+        }
+        else
+        {
+            Instance = this;
+            DontDestroyOnLoad(this.gameObject);
+        }
+    }
+    
     void Start()
     {
         eventInstance = RuntimeManager.CreateInstance(eventRef);
